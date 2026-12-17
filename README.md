@@ -221,7 +221,9 @@ Connect DS18B20 VDD to 3.3 V, GND to ground and DQ to the selected GPIO. Place a
     "unit": "Cel",
     "min": -55,
     "max": 125,
-    "example": 27.5,
+    "examples": {
+      "Temperature reading": 27.5
+    },
     "description": "Most recent valid DS18B20 temperature in degrees Celsius.",
     "optional": false,
     "nullable": false,
