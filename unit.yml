@@ -14,14 +14,17 @@ docs:
   installation: |
     1. Create a Unit in Pepeunit. Under **Version**, select a tag. Under **Release asset**, select `temp-sensor-ds18b20-CHIP.bin` for your controller. The same file supports USB installation and OTA updates. Use a board with at least 2 MB of flash for ESP8266 or 4 MB for ESP32.
     2. In **Environment variables**, set `PUC_WIFI_SSID` and `PUC_WIFI_PASS`. Leave the password empty for an open network. Set `PIN_DS18B20` to the GPIO wired to DQ, or leave `-1` to use the GPIO listed below. Check the pinout of your board before wiring. Set `PUBLISH_SEND_INTERVAL` if you need an interval other than 10 seconds.
-    3. In **Unit files**, download the selected firmware and `.env`. Connect the board over USB and write both files using [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html).
+    3. In **Unit files**, download the selected firmware and `.env`. Connect the board over USB. Erase its flash, then write both files using [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html).
+
+       The erase step deletes all existing data on the board's flash. For ESP32-S31, use esptool 5.3.0 or later. [esptool 5.3.0 release notes](https://github.com/espressif/esptool/releases/tag/v5.3.0).
 
        ```sh
-       esptool --port PORT --after no-reset write-flash 0x0 temp-sensor-ds18b20-CHIP.bin
+       esptool --port PORT --after no-reset erase-flash &&
+       esptool --port PORT --after no-reset write-flash 0x0 temp-sensor-ds18b20-CHIP.bin &&
        esptool --port PORT write-flash 0x1C000 .env
        ```
 
-       Replace `PORT` with the serial port and `CHIP` with the chip in the filename. For ESP8266, write `.env` at `0x11000`. For ESP32-S31, add `--no-stub` before `write-flash` in both commands.
+       Replace `PORT` with the serial port and `CHIP` with the chip in the filename. For ESP8266, write `.env` at `0x11000`.
     4. Verify that the Unit appears online and publishes readings on `current_temp`.
 
     Connect DS18B20 VDD to 3.3 V, GND to ground and DQ to the selected GPIO. Place a 4.7 kΩ pull-up resistor between DQ and 3.3 V. See the [DS18B20 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf) for the pinout.
