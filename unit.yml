@@ -37,6 +37,8 @@ docs:
     | `esp32s31` | 3 |
     | `esp32c2`, `esp32c3`, `esp32c5`, `esp32c61` | 4 |
     | `esp32c6` | 18 |
+  schema:
+    link: https://minio.pepemoss.com/public-data/schema/wifi_temp_sensor.png
 
 env:
   PIN_DS18B20:
